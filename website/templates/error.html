@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block title %}Error {{ code }} - FinSight AI{% endblock %}
+{% block body %}
+<div class="auth-wrap"><div class="auth-card center">
+  <div style="font-size:2.5rem">🧭</div><h2>Error {{ code }}</h2><p class="muted">{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('pages.landing') }}">Go home</a>
+</div></div>
+{% endblock %}

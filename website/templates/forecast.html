@@ -1,0 +1,22 @@
+{% extends "app_layout.html" %}
+{% block content %}
+{% include "_empty.html" %}
+<div id="content" class="hidden">
+  <p class="muted">Seven forecasters compete in a rolling backtest; the most accurate one predicts your future. Forecasts train on anomaly-cleaned history.</p>
+  <div id="notReady" class="notice n-warn hidden"></div>
+  <div id="ready" class="hidden">
+    <div class="grid g4 mb" id="fcCards"></div>
+    <div class="card mb"><h2>Total monthly spending</h2><div class="chart-box tall"><canvas id="chart-forecast"></canvas></div></div>
+    <div class="grid g2">
+      <div class="card"><h2 id="nextTitle">Next month by category</h2><div class="table-wrap" id="fcCats"></div></div>
+      <div class="card"><h2>Model leaderboard (backtest)</h2><div class="table-wrap" id="fcBoard"></div>
+        <p class="small muted mt">wMAPE = total absolute error across categories ÷ total actual spend (lower is better). Category-level error is naturally higher than total-spend error because individual categories are lumpy. On total spend alone a simple "same as last month" baseline can be competitive - the leaderboard shows this openly.</p></div>
+    </div>
+  </div>
+</div>
+<div id="loading" class="loading"><span class="spinner"></span> Running the forecast…</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/forecast.js') }}"></script>
+{% endblock %}

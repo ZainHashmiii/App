@@ -1,0 +1,20 @@
+{% extends "app_layout.html" %}
+{% block content %}
+{% include "_empty.html" %}
+<div id="content" class="hidden">
+  <div class="card">
+    <p class="muted">Ask in plain English. Every number is computed from your own transactions by the app's engines - nothing is guessed.</p>
+    <div class="chips mb" id="examples"></div>
+    <div class="chat" id="chat" aria-live="polite">
+      <div class="msg bot">Hi! Ask me about your spending, savings, forecasts or unusual charges. Try one of the suggestions above.</div>
+    </div>
+    <form class="askbar" id="askform" autocomplete="off">
+      <input type="text" id="q" placeholder="e.g. Why did my spending change last month?" maxlength="300" aria-label="Your question">
+      <button class="btn btn-primary" type="submit" id="askBtn">Ask</button>
+    </form>
+    {% if llm %}<label class="check"><input type="checkbox" id="llm"> Phrase answers with an AI language model (only that answer's facts are sent)</label>{% else %}<p class="small muted mt">Optional: set the ANTHROPIC_API_KEY environment variable on the server to let a language model phrase answers more naturally.</p>{% endif %}
+  </div>
+</div>
+<div id="loading" class="loading"><span class="spinner"></span> Loading…</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/ask.js') }}"></script>{% endblock %}

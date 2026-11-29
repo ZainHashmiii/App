@@ -1,0 +1,26 @@
+{% extends "app_layout.html" %}
+{% block actions %}<select id="month" aria-label="Month" style="width:auto"></select>{% endblock %}
+{% block content %}
+{% include "_empty.html" %}
+<div id="content" class="hidden">
+  <p id="partial" class="notice n-info hidden"></p>
+  <div class="grid g4 mb" id="kpis"></div>
+  <div class="grid g32 mb">
+    <div class="card"><h2>Income vs spending</h2><div class="chart-box"><canvas id="chart-monthly"></canvas></div></div>
+    <div class="card"><h2 id="catTitle">Where it went</h2><div class="chart-box"><canvas id="chart-cats"></canvas></div></div>
+  </div>
+  <div class="grid g2 mb">
+    <div class="card"><h2>🧠 AI insights</h2><ul class="clean" id="insights"></ul></div>
+    <div class="card"><h2>Financial health</h2><div id="health"></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Top merchants</h2><div class="table-wrap" id="merchants"></div></div>
+    <div class="card"><h2>🔁 Recurring payments</h2><div class="table-wrap" id="recurring"></div></div>
+  </div>
+</div>
+<div id="loading" class="loading"><span class="spinner"></span> Loading your overview…</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

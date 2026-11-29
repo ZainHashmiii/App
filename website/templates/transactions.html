@@ -1,0 +1,46 @@
+{% extends "app_layout.html" %}
+{% block actions %}<a class="btn btn-sm" href="/api/transactions/export" download>Export CSV</a>{% endblock %}
+{% block content %}
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="import" type="button">Import statement</button>
+  <button class="tab" data-tab="review" type="button">Review queue <span class="badge b-gray" id="reviewCount">0</span></button>
+  <button class="tab" data-tab="all" type="button">All transactions</button>
+  <button class="tab" data-tab="try" type="button">Try the AI</button>
+</div>
+
+<section class="panel active card" id="panel-import">
+  <h2>Import a bank statement</h2>
+  <p class="muted">Upload a CSV with a date, a description and an amount (or separate Debit/Credit columns). Formats like <code>Rs. 1,200 DR</code>, <code>(1,200)</code> and dd/mm/yyyy dates are understood. Rows you already imported are skipped automatically.</p>
+  <label class="check"><input type="checkbox" id="pos"> Every amount in my file is an expense (positive numbers mean money out)</label>
+  <div class="row"><input type="file" id="file" accept=".csv,text/csv" aria-label="CSV file"><span style="flex:0 0 auto"><button class="btn btn-primary" id="importBtn" type="button">Categorise &amp; import</button></span></div>
+  <p class="small mt"><a href="/static/sample_statement.csv" download>Download a sample CSV</a></p>
+  <div id="importResult" class="mt"></div>
+</section>
+
+<section class="panel card" id="panel-review">
+  <h2>Review queue</h2>
+  <p class="muted">Predictions under the confidence threshold wait here. Correct them and the AI learns from you - this is human-in-the-loop learning.</p>
+  <div id="reviewBox"></div>
+</section>
+
+<section class="panel card" id="panel-all">
+  <div class="row mb">
+    <div><label for="fcat">Category</label><select id="fcat"><option value="">All categories</option></select></div>
+    <div><label for="fq">Search description</label><input type="search" id="fq" placeholder="e.g. netflix"></div>
+  </div>
+  <div class="table-wrap" id="txTable"></div>
+  <div class="pager"><button class="btn btn-sm" id="prev" type="button">Previous</button><span id="pageInfo" class="small muted"></span><button class="btn btn-sm" id="next" type="button">Next</button></div>
+</section>
+
+<section class="panel card" id="panel-try">
+  <h2>Try the categoriser</h2>
+  <p class="muted">Type any bank description and see what the AI thinks, how sure it is, and why.</p>
+  <div class="row">
+    <div style="flex:3 1 260px"><label for="tdesc">Bank description</label><input type="text" id="tdesc" value="POS PURCHASE FOODPANDA ORDER 9921 LHR" maxlength="200"></div>
+    <div><label for="tamt">Amount (negative = expense)</label><input type="number" id="tamt" value="-1400" step="100"></div>
+    <span style="flex:0 0 auto"><button class="btn btn-primary" id="tbtn" type="button">Categorise</button></span>
+  </div>
+  <div id="tresult" class="mt"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Create account - FinSight AI{% endblock %}
+{% block body %}
+<div class="auth-wrap"><div class="auth-card">
+  <div class="brand"><span class="logo">💹</span> FinSight AI</div>
+  <h2>Create your account</h2>
+  {% if error %}<div class="notice n-bad" role="alert">{{ error }}</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">Username</label><input id="username" name="username" type="text" required autofocus autocomplete="username" pattern="[A-Za-z0-9_]{3,30}" title="3-30 letters, numbers or underscore">
+    <label for="password">Password (8+ characters)</label><input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+    <label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" required minlength="8" autocomplete="new-password">
+    <button class="btn btn-primary btn-lg mt" style="width:100%;justify-content:center" type="submit">Create account</button>
+  </form>
+  <p class="small muted mt center">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a> · <a href="{{ url_for('pages.landing') }}">Home</a></p>
+</div></div>
+{% endblock %}

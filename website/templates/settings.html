@@ -1,0 +1,25 @@
+{% extends "app_layout.html" %}
+{% block content %}
+<div class="grid g2">
+  <div class="card"><h2>Your data</h2>
+    <p class="muted">Everything is stored in your own account on this server.</p>
+    <div id="labels" class="mb"></div>
+    <div class="actions" style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <a class="btn" href="/api/transactions/export" download>Export my transactions (CSV)</a>
+      <button class="btn" id="loadDemo" type="button">Load demo data</button>
+      <button class="btn btn-danger" id="clear" type="button">Delete all my data</button>
+    </div>
+  </div>
+  <div class="card"><h2>AI model</h2>
+    <p class="muted">The categoriser retrains automatically when you save corrections. You can also retrain on demand.</p>
+    <div class="actions" style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn btn-primary" id="retrain" type="button">Retrain now</button>
+      <button class="btn" id="retrainFull" type="button">Retrain &amp; re-select best model</button>
+    </div>
+    <p class="small muted mt" id="modelNote"></p>
+  </div>
+</div>
+<div class="card mt"><h2>About this project</h2>
+  <p class="muted">FinSight AI categorises transactions, forecasts spending, detects anomalies, builds budgets, simulates what-if scenarios and answers questions in plain English. It is an analytics tool, not financial advice. Demo data is synthetic.</p></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

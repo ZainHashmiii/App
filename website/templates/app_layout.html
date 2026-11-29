@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}{{ title }} - FinSight AI{% endblock %}
+{% block body %}
+<div class="topbar"><div class="brand"><span class="logo">💹</span> FinSight AI</div><button id="menuBtn" type="button" aria-label="Menu">Menu</button></div>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand"><span class="logo">💹</span> FinSight AI</div>
+    <nav>
+      {% for key, label, href in nav %}
+      <a href="{{ href }}" class="{{ 'active' if key == page else '' }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="who">
+      Signed in as <strong>{{ username }}</strong>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn-sm" type="submit">Log out</button>
+      </form>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="page-head"><h1>{{ title }}</h1><div class="actions">{% block actions %}{% endblock %}</div></div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

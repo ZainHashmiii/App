@@ -1,0 +1,15 @@
+{% extends "app_layout.html" %}
+{% block content %}
+{% include "_empty.html" %}
+<div id="content" class="hidden">
+  <div class="grid g3 mb" id="anKpis"></div>
+  <div class="card mb"><h2>Every expense (log scale) - flagged ones in red</h2><div class="chart-box tall"><canvas id="chart-anom"></canvas></div></div>
+  <div class="card mb"><h2>Most suspicious (top 10 by severity)</h2><div class="table-wrap" id="anTop"></div></div>
+  <div class="card"><h2>All flagged transactions</h2><div class="table-wrap" id="anAll"></div></div>
+</div>
+<div id="loading" class="loading"><span class="spinner"></span> Scanning transactions…</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/anomalies.js') }}"></script>
+{% endblock %}
