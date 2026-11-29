@@ -1,0 +1,5 @@
+-r requirements.txt
+gunicorn>=21.2
+matplotlib>=3.8
+tabulate>=0.9
+pytest>=8.0
